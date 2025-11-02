@@ -195,13 +195,12 @@ $tanggal_pinjaman = $pinjaman['tanggal_pinjaman'];
 
       for ($i = 1; $i <= $lama_bayar; $i++):
         $selesai = in_array($i, $angsuran_sudah);
-        $jumlah_val = $selesai ? number_format($angsuran_data[$i]['jumlah'],2,',','.') : number_format($jumlah_angsuran,2,',','.');
+        $jumlah_val = $selesai ? number_format($angsuran_data[$i]['jumlah'],3,',','.') : number_format($jumlah_angsuran,2,',','.');
         $tanggal_val = $selesai ? $angsuran_data[$i]['tanggal_setoran'] : '';
       ?>
       <tr id="row<?= $i; ?>">
         <td data-label="Setoran Ke"><?= $i; ?></td>
-        <td data-label="Jumlah Angsuran"><input type="text" id="angsuran<?= $i; ?>" value="Rp <?= $jumlah_val; ?>"
-            readonly <?= $selesai ? 'disabled' : ''; ?>></td>
+       <td data-label="Jumlah Angsuran" id="angsuran<?= $i; ?>">Rp <?= $jumlah_val; ?></td>
         <td data-label="Tanggal Setoran"><input type="date" id="tanggal<?= $i; ?>" value="<?= $tanggal_val; ?>"
             <?= $selesai ? 'disabled' : ''; ?>></td>
         <td data-label="Aksi">
@@ -246,7 +245,7 @@ $tanggal_pinjaman = $pinjaman['tanggal_pinjaman'];
           tombol.disabled = true;
           document.getElementById(`tanggal${setoranKe}`).disabled = true;
           document.getElementById(`angsuran${setoranKe}`).value = "Rp " + parseFloat(jumlah).toLocaleString('id-ID', {
-            minimumFractionDigits: 2
+            minimumFractionDigits: 3
           });
         } else {
           alert(res);
@@ -284,7 +283,7 @@ document.getElementById('btnCetak').addEventListener('click', () => {
   document.querySelectorAll("#tabel-angsuran tbody tr").forEach(row => {
     let rowData = [];
     rowData.push(row.querySelector("td:nth-child(1)").innerText);
-    rowData.push(row.querySelector("td:nth-child(2) input").value);
+    rowData.push(row.querySelector("td:nth-child(2)").innerText);
     rowData.push(row.querySelector("td:nth-child(3) input").value || "-");
     data.push(rowData);
   });

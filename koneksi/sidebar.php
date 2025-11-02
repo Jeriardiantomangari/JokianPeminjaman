@@ -273,7 +273,7 @@ $halaman = basename($_SERVER['PHP_SELF']);
         <i class="fa-solid fa-file-lines"></i> Laporan
       </a>
         <a href="../pengaturan/pengaturan.php" class="<?= $halaman == 'pengaturan.php' ? 'active' : '' ?>">
-        <i class="fa-solid fa-gear"></i> pengaturan Akun
+        <i class="fa-solid fa-gear"></i> Pengaturan Akun
       </a>
     </div>
   </div>

@@ -81,6 +81,6 @@
     <div class="gambar-hero"></div>
   </div>
   <h1 class="selamat-datang">Selamat Datang</h1>
-  <p class="subteks">DIWEBSITE PENGELOLAAN SIMPAN PINJAM (BANTUAN MODAL USAHA) </p>
+  <p class="subteks">DI WEBSITE PENGELOLAAN SIMPAN PINJAM (BANTUAN MODAL USAHA) </p>
   <p class="subteks"> BADAN USAHA MILIK KAMPUNG TOBATI</p>
 </div>
